@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>AI Chat Groq</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+textarea {
+  width: 80%;
+  height: 100px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+#res {
+  margin-top: 20px;
+  white-space: pre-wrap;
+  padding: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>AI Chat Groq</h2>
+
+<textarea id="input" placeholder="Tulis sesuatu..."></textarea><br>
+<button onclick="send()">Kirim</button>
+
+<div id="res"></div>
+
+<script>
+async function send() {
+  const text = document.getElementById("input").value;
+  const resBox = document.getElementById("res");
+
+  resBox.innerText = "Loading...";
+
+  try {
+    const res = await fetch("http://localhost:5000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ text })
+    });
+
+    const data = await res.json();
+    resBox.innerText = data.reply;
+
+  } catch (e) {
+    resBox.innerText = "Error: " + e.message;
+  }
+}
+</script>
+
+</body>
+</html>
